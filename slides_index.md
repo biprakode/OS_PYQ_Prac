@@ -1,0 +1,486 @@
+# slides_index.md - slide titles per deck (first line of each page)
+
+## 15-security.pdf
+- p1: Chapter 15: Security
+- p2: The Security Problem
+- p3: Security Violation Categories
+- p4: Security Violation Methods
+- p5: Standard Security Attacks
+- p6: Program Threats
+- p7: Program Threats (Cont.)
+- p8: C Program with Buffer-overflow Condition
+- p9: Layout of Typical Stack Frame
+- p10: Modified Shell Code
+- p11: Hypothetical Stack Frame
+- p12: Program Threats
+- p13: Program Threats (Cont.)
+- p14: A Boot-sector Computer Virus
+- p15: The Threat Continues
+- p16: System and Network Threats
+- p17: System and Network Threats (Cont.)
+- p18: The Morris Internet Worm
+- p19: System and Network Threats (Cont.)
+- p20: System and Network Threats (Cont.)
+- p21: Encryption
+- p22: Encryption (Cont.)
+- p23: Symmetric Encryption
+- p24: Secure Communication over Insecure Medium
+- p25: Asymmetric Encryption
+- p26: Asymmetric Encryption (Cont.)
+- p27: Asymmetric Encryption Example
+- p28: Encryption using RSA Asymmetric Cryptography
+- p29: Cryptography (Cont.)
+- p30: Authentication
+- p31: Authentication (Cont.)
+- p32: Authentication – Hash Functions
+- p33: Authentication - MAC
+- p34: Digital Certificates
+- p35: Man-in-the-middle Attack on Asymmetric Cryptography
+- p36: Implementation of Cryptography
+- p37: User Authentication
+- p38: Passwords
+- p39: Firewalling to Protect Systems and Networks
+- p40: Network Security Through Domain Separation Via Firewall
+- p41: End of Chapter 15
+
+## 16-microkernel.pdf
+- p1: Microkernel
+- p2: What is microkernel?
+- p3: Monolithic and
+- p4: Microkernel
+- p5: Microkernel..
+- p6: Architecture
+- p7: Functioning
+- p8: Functioning ..
+- p9: Benefits
+- p10: Benefits..
+- p11: Benefits..
+- p12: Object Oriented
+- p13: Disadvantages
+- p14: What can be done?
+- p15: Design
+- p16: Design
+- p17: Design
+- p18: Design
+- p19: Summar
+- p20: Summar
+- p21: Acknowlegement
+
+## 18-cryptosystem.pdf
+- p1: Cryptosystem
+- p2: Encryption
+- p3: Encryption (Cont.)
+- p4: Symmetric Encryption
+- p5: Secure Communication over Insecure Medium
+- p6: Asymmetric Encryption
+- p7: Asymmetric Encryption (Cont.)
+- p8: Asymmetric Encryption Example
+- p9: Encryption using RSA Asymmetric Cryptography
+- p10: Cryptography (Cont.)
+
+## ch10-mass_storage.pdf
+- p1: Chapter 10: Mass-Storage
+- p2: Chapter 10: Mass-Storage Systems
+- p3: Overview of Mass Storage Structure
+- p4: Disk
+- p5: Operating System Concepts – 9th Edition   10.5   Silberschatz, Galvin and Gagne ©2013
+- p6: Moving-head Disk Mechanism
+- p7: Hard Disks
+- p8: Hard Disk Performance
+- p9: Disk Structure
+- p10: Disk Scheduling
+- p11: Disk Scheduling (Cont.)
+- p12: Disk Scheduling (Cont.)
+- p13: FCFS
+- p14: SSTF
+- p15: SCAN
+- p16: SCAN (Cont.)
+- p17: C-SCAN
+- p18: C-SCAN (Cont.)
+- p19: C-LOOK
+- p20: C-LOOK (Cont.)
+- p21: Selecting a Disk-Scheduling Algorithm
+- p22: Disk Management
+- p23: Disk Management (Cont.)
+- p24: Booting from a Disk in Windows
+- p25: Swap-Space Management
+- p26: Data Structures for Swapping on Linux Systems
+- p27: End of Chapter 10
+
+## ch11-unix_kernel.pdf
+- p1: Unix Kernel
+- p2: Introduction to Kernel
+- p3: Kernel Architecture (UNIX)
+- p4: File System
+- p5: File System: Boot Block
+- p6: File System: Super Block
+- p7: Contents of Super Block
+- p8: File System: Inode List
+- p9: File System: Data Block
+- p10: Open File Table
+- p11: Open File Table
+- p12: Open File Table
+- p13: Context Switch
+- p14: Mode of Process Execution
+- p15: Mode of Process Execution ..
+- p16: Process Table
+- p17: Process Table
+- p18: Fork
+- p19: Fork System Call ..
+- p20: U area
+- p21: U area
+- p22: U area
+- p23: Region
+- p24: Region Table
+- p25: Key Characteristics
+- p26: Inode
+- p27: Inode - contents
+- p28: In-core Inodes
+- p29: Structure of a regular file
+- p30: THANK YOU
+
+## ch12-file_system.pdf
+- p1: Chapter 12: File System
+- p2: File-System Structure
+- p3: Layered File System
+- p4: File System Layers
+- p5: File System Layers (Cont.)
+- p6: File System Layers (Cont.)
+- p7: File-System Implementation
+- p8: File-System Implementation (Cont.)
+- p9: Partitions and Mounting
+- p10: Virtual File Systems
+- p11: Virtual File Systems (Cont.)
+- p12: Virtual File System Implementation
+- p13: Directory Implementation
+- p14: Allocation Methods - Contiguous
+- p15: Contiguous Allocation
+- p16: Extent-Based Systems
+- p17: Allocation Methods - Linked
+- p18: Allocation Methods – Linked (Cont.)
+- p19: Linked Allocation
+- p20: Linked Allocation
+- p21: File-Allocation Table
+- p22: Allocation Methods - Indexed
+- p23: Example of Indexed Allocation
+- p24: Indexed Allocation (Cont.)
+- p25: Indexed Allocation – Mapping (Cont.)
+- p26: Indexed Allocation – Mapping (Cont.)
+- p27: Indexed Allocation – Mapping (Cont.)
+- p28: Combined Scheme: UNIX UFS
+- p29: Performance
+- p30: Performance (Cont.)
+- p31: Free-Space Management
+- p32: Free-Space Management (Cont.)
+- p33: Linked Free Space List on Disk
+- p34: Free-Space Management (Cont.)
+- p35: End of Chapter 12
+
+## ch2-sys_calls.pdf
+- p1: System Calls
+- p2: Example of System Calls
+- p3: Example of Standard API
+- p4: System Call Implementation
+- p5: API – System Call – OS Relationship
+- p6: Types of System Calls
+- p7: Types of System Calls
+- p8: Types of System Calls (Cont.)
+- p9: Types of System Calls (Cont.)
+- p10: Examples of Windows and Unix System Calls
+- p11: Standard C Library Example
+- p12: Traditional UNIX System Structure
+- p13: Microkernel System Structure
+- p14: System Boot
+- p15: End of Chapter 2
+
+## ch3-processes.pdf
+- p1: Chapter 3: Processes
+- p2: Process Concept
+- p3: Process Concept (Cont.)
+- p4: Process in Memory
+- p5: Process State
+- p6: Process State diagram
+- p7: Process Control Block (PCB)
+- p8: CPU Switch From Process to Process
+- p9: Process Representation in Linux
+- p10: Process Scheduling
+- p11: Ready Queue And Various I/O Device Queues
+- p12: Representation of Process Scheduling
+- p13: Schedulers
+- p14: Addition of Medium Term Scheduling
+- p15: Context Switch
+- p16: Process Creation
+- p17: A Tree of Processes in Linux
+- p18: Process Creation (Cont.)
+- p19: C Program Forking Separate Process
+- p20: Process Termination
+- p21: Process Termination..
+- p22: Interprocess Communication
+- p23: Communications Models
+- p24: Cooperating Processes
+- p25: Producer-Consumer Problem
+- p26: Bounded-Buffer – Shared-Memory Solution
+- p27: Bounded-Buffer – Producer
+- p28: Bounded Buffer – Consumer
+- p29: Interprocess Communication – Shared Memory
+- p30: Interprocess Communication – Message Passing
+- p31: Message Passing (Cont.)
+- p32: Message Passing (Cont.)
+- p33: Direct Communication
+- p34: Indirect Communication
+- p35: Indirect Communication
+- p36: Indirect Communication
+- p37: Synchronization
+- p38: Buffering
+- p39: Examples of IPC Systems - POSIX
+- p40: Communications in Client-Server Systems
+- p41: Sockets
+- p42: Socket Communication
+- p43: Remote Procedure Calls
+- p44: Pipes
+- p45: Ordinary Pipes
+- p46: Named Pipes
+- p47: End of Chapter 3
+
+## ch4-threads.pdf
+- p1: Thread management
+- p2: Process
+- p3: Thread
+- p4: Threads …
+- p5: Threaded processes
+- p6: Benefits
+- p7: User Threads
+- p8: Kernel Threads
+- p9: Multithreading models
+- p10: Multithreading models contd.
+- p11: Models..
+- p12: Many-to-Many Model
+- p13: Two-level Model
+- p14: Two-level Model
+- p15: Thread Control Block
+- p16: Thread states
+- p17: Threading Issues
+- p18: Linux threads
+- p19: Acknowledgements
+
+## ch5-synchronization.pdf
+- p1: Chapter 5: Process
+- p2: Chapter 5: Process Synchronization
+- p3: Background
+- p4: Producer
+- p5: Consumer
+- p6: Race Condition
+- p7: Critical Section Problem
+- p8: Critical Section
+- p9: Algorithm for Process Pi
+- p10: Solution to Critical-Section Problem
+- p11: Critical-Section Handling in OS
+- p12: Peterson’s Solution
+- p13: Algorithm for Process Pi
+- p14: Peterson’s Solution (Cont.)
+- p15: Semaphore
+- p16: Semaphore Usage
+- p17: Semaphore Implementation with no Busy waiting
+- p18: Implementation with no Busy waiting (Cont.)
+- p19: Deadlock and Starvation
+- p20: Classical Problems of Synchronization
+- p21: Bounded-Buffer Problem
+- p22: Bounded Buffer Problem (Cont.)
+- p23: Bounded Buffer Problem (Cont.)
+- p24: Readers-Writers Problem
+- p25: Readers-Writers Problem Variations
+- p26: Dining-Philosophers Problem
+- p27: Dining-Philosophers Problem Algorithm
+- p28: Monitors
+- p29: Schematic view of a Monitor
+- p30: Condition Variables
+- p31: Monitor with Condition Variables
+- p32: Condition Variables Choices
+- p33: Monitor Solution to Dining Philosophers
+- p34: Solution to Dining Philosophers (Cont.)
+- p35: Solution to Dining Philosophers (Cont.)
+- p36: Solution to Dining Philosophers (Cont.)
+- p37: Resuming Processes within a Monitor
+- p38: End of Chapter 5
+
+## ch6-scheduling.pdf
+- p1: Chapter 6: CPU Scheduling
+- p2: Chapter 6: CPU Scheduling
+- p3: Basic Concepts
+- p4: CPU Scheduler
+- p5: Dispatcher
+- p6: Scheduling Criteria
+- p7: First- Come, First-Served (FCFS) Scheduling
+- p8: FCFS Scheduling (Cont.)
+- p9: Shortest-Job-First (SJF) Scheduling
+- p10: Example of SJF
+- p11: Determining Length of Next CPU Burst
+- p12: Examples of Exponential Averaging
+- p13: Example of Shortest-remaining-time-first
+- p14: Priority Scheduling
+- p15: Example of Priority Scheduling
+- p16: Round Robin (RR)
+- p17: Example of RR with Time Quantum = 4
+- p18: Time Quantum and Context Switch Time
+- p19: Multilevel Queue
+- p20: Multilevel Queue Scheduling
+- p21: Multilevel Feedback Queue
+- p22: Example of Multilevel Feedback Queue
+- p23: End of Chapter 6
+
+## ch7-deadlocks.pdf
+- p1: Chapter 7: Deadlocks
+- p2: Chapter 7: Deadlocks
+- p3: System Model
+- p4: Deadlock Characterization
+- p5: Resource-Allocation Graph
+- p6: Resource-Allocation Graph (Cont.)
+- p7: Example of a Resource Allocation Graph
+- p8: Resource Allocation Graph: Is it deadlock?
+- p9: Does this graph have Deadlock?
+- p10: Methods for Handling Deadlocks
+- p11: Deadlock Prevention
+- p12: Deadlock Prevention (Cont.)
+- p13: Deadlock Prevention (Cont.)
+- p14: Deadlock Avoidance
+- p15: Safe State
+- p16: Basic Facts
+- p17: Safe, Unsafe, Deadlock State
+- p18: Avoidance Algorithms
+- p19: Resource-Allocation Graph Scheme
+- p20: Resource-Allocation Graph
+- p21: Unsafe State In Resource-Allocation Graph
+- p22: Resource-Allocation Graph Algorithm
+- p23: Banker’s Algorithm
+- p24: Data Structures for the Banker’s Algorithm
+- p25: Safety Algorithm
+- p26: Resource-Request Algorithm for Process Pi
+- p27: Example of Banker’s Algorithm
+- p28: Example (Cont.)
+- p29: Example: P1 Request (1,0,2)
+- p30: Deadlock Detection
+- p31: Single Instance of Each Resource Type
+- p32: Resource-Allocation Graph and Wait-for Graph
+- p33: Multiple Instances of a Resource Type
+- p34: Detection Algorithm
+- p35: Detection Algorithm (Cont.)
+- p36: Example of Detection Algorithm
+- p37: Example (Cont.)
+- p38: Detection-Algorithm Usage
+- p39: Recovery from Deadlock: Process Termination
+- p40: Recovery from Deadlock: Resource Preemption
+- p41: End of Chapter 7
+
+## ch8-main_memory.pdf
+- p1: Chapter 8: Main Memory
+- p2: Chapter 8: Memory Management
+- p3: Background
+- p4: Base and Limit Registers
+- p5: Hardware Address Protection
+- p6: Address Binding
+- p7: Binding of Instructions and Data to Memory
+- p8: Multistep Processing of a User Program
+- p9: Logical vs. Physical Address Space
+- p10: Memory-Management Unit (MMU)
+- p11: Dynamic relocation using a relocation register
+- p12: Dynamic Linking
+- p13: Swapping
+- p14: Swapping (Cont.)
+- p15: Schematic View of Swapping
+- p16: Context Switch Time including Swapping
+- p17: Context Switch Time and Swapping (Cont.)
+- p18: Contiguous Allocation
+- p19: Contiguous Allocation (Cont.)
+- p20: Hardware Support for Relocation and Limit Registers
+- p21: Multiple-partition allocation
+- p22: Dynamic Storage-Allocation Problem
+- p23: Fragmentation
+- p24: Fragmentation (Cont.)
+- p25: Segmentation
+- p26: User’s View of a Program
+- p27: Logical View of Segmentation
+- p28: Segmentation Architecture
+- p29: Segmentation Architecture (Cont.)
+- p30: Segmentation Hardware
+- p31: Paging
+- p32: Address Translation Scheme
+- p33: Paging Hardware
+- p34: Paging Model of Logical and Physical Memory
+- p35: Paging Example
+- p36: Free Frames
+- p37: Paging (Cont.)
+- p38: Paging (Cont.)
+- p39: Implementation of Page Table
+- p40: Implementation of Page Table (Cont.)
+- p41: Associative Memory
+- p42: Paging Hardware With TLB
+- p43: Effective Access Time
+- p44: Memory Protection
+- p45: Valid (v) or Invalid (i) Bit In A Page Table
+- p46: Shared Pages
+- p47: Shared Pages Example
+- p48: Structure of the Page Table
+- p49: Hierarchical Page Tables
+- p50: Two-Level Page-Table Scheme
+- p51: Two-Level Paging Example
+- p52: Address-Translation Scheme
+- p53: 64-bit Logical Address Space
+- p54: Three-level Paging Scheme
+- p55: Hashed Page Tables
+- p56: Hashed Page Table
+- p57: Inverted Page Table
+- p58: Inverted Page Table Architecture
+- p59: Example: The Intel 32 and 64-bit Architectures
+- p60: Example: The Intel IA-32 Architecture
+- p61: Example: The Intel IA-32 Architecture (Cont.)
+- p62: Logical to Physical Address Translation in IA-32
+- p63: Intel IA-32 Segmentation
+- p64: Intel IA-32 Paging Architecture
+- p65: Intel IA-32 Page Address Extensions
+- p66: Intel x86-64
+- p67: End of Chapter 8
+
+## ch9-virtual_memory.pdf
+- p1: Chapter 9: Virtual Memory
+- p2: Chapter 9: Virtual Memory
+- p3: Background
+- p4: Background (Cont.)
+- p5: Background (Cont.)
+- p6: Virtual Memory That is Larger Than Physical Memory
+- p7: Virtual-address Space
+- p8: Shared Library Using Virtual Memory
+- p9: Demand Paging
+- p10: Basic Concepts
+- p11: Valid-Invalid Bit
+- p12: Page Table When Some Pages Are Not in Main Memory
+- p13: Page Fault
+- p14: Steps in Handling a Page Fault
+- p15: Aspects of Demand Paging
+- p16: Performance of Demand Paging
+- p17: Performance of Demand Paging (Cont.)
+- p18: Demand Paging Example
+- p19: What Happens if There is no Free Frame?
+- p20: Page Replacement
+- p21: Need For Page Replacement
+- p22: Basic Page Replacement
+- p23: Page and Frame Replacement Algorithms
+- p24: Graph of Page Faults Versus The Number of Frames
+- p25: First-In-First-Out (FIFO) Algorithm
+- p26: Least Recently Used (LRU) Algorithm
+- p27: Allocation of Frames
+- p28: Fixed Allocation
+- p29: Priority Allocation
+- p30: Global vs. Local Allocation
+- p31: Thrashing
+- p32: Thrashing (Cont.)
+- p33: Demand Paging and Thrashing
+- p34: Locality In A Memory-Reference Pattern
+- p35: Working-Set Model
+- p36: Allocating Kernel Memory
+- p37: Buddy System
+- p38: Buddy System Allocator
+- p39: Slab Allocator
+- p40: Slab Allocation
+- p41: Slab Allocator in Linux
+- p42: Slab Allocator in Linux (Cont.)
+- p43: End of Chapter 9

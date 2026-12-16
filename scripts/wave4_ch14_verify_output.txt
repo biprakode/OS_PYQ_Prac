@@ -1,0 +1,67 @@
+
+======== 2024-Q4C  blocks needed: linked vs indexed (illustrative; printed question gives no numbers) ========
+block B=512 B, pointer P=4 B  ->  linked data/block = 508 B ; pointers per index block = 128
+linked pointer overhead = 4/512 = 0.78 %  (book: 0.78 %)
+
+Assumption set A: indexed = data blocks + index blocks (linked scheme of index blocks, 128 data pointers per index block).
+                  linked  = data blocks only (the pointer lives inside each data block, so it costs space, not extra blocks).
+ file size (bytes)  linked blocks  idx data  idx index  indexed total  same?
+                 1              1         1          1              2     NO
+               100              1         1          1              2     NO
+               508              1         1          1              2     NO
+               512              2         1          1              2    yes
+              1000              2         2          1              3     NO
+              5000             10        10          1             11     NO
+             20000             40        40          1             41     NO
+             65536            130       128          1            129     NO
+            100000            197       196          2            198     NO
+           1000000           1969      1954         16           1970     NO
+          10000000          19686     19532        153          19685     NO
+
+Same sweep but ignoring the index blocks (only data blocks counted for indexed):
+ file size (bytes)   linked  indexed data only
+                 1        1                  1
+               100        1                  1
+               508        1                  1
+               512        2                  1
+              1000        2                  2
+              5000       10                 10
+             20000       40                 40
+             65536      130                128
+            100000      197                196
+           1000000     1969               1954
+          10000000    19686              19532
+
+File of exactly n=100 user blocks of 512 B of data (e.g. 51200 B):
+   linked  : ceil(51200/508) = 101 blocks
+   indexed : 100 data + 1 index = 101 blocks
+Small files: 1-block file -> linked 1 block, indexed 2 blocks (whole index block for one pointer).
+Sweep of every file size N = 1..2,000,000 bytes (assumption set A):
+   linked < indexed: 787,772 sizes ; equal: 1,192,388 sizes ; linked > indexed: 19,840 sizes
+   => the two counts agree for many sizes and differ for others; neither technique is always smaller. Linked loses 4 B inside every block;
+      indexed spends whole extra blocks on index blocks (at least one, even for a 1-block file). So 'same number of blocks' is NOT guaranteed.
+
+======== Free-space example of Silberschatz 14.5.1: free blocks 2-5, 8-13, 17-18, 25-27 on a 33-block disk ========
+bit vector (1 = free): 001111001111110001100000011100000
+counting entries (start, count): [(2, 4), (8, 6), (17, 2), (25, 3)] -> entries: 4 vs 15 single addresses
+grouping layout (block holding the list -> addresses stored): {2: [3, 4, 5, 8], 8: [9, 10, 11, 12], 12: [13, 17, 18, 25], 25: [26, 27]}
+first run of 4 consecutive free blocks via bit vector starts at 2 ; of 6 at 8 ; of 7 at None
+word scan (8-bit words ['00111100', '11111100', '01100000', '01110000', '00000000']): number of 0-valued words = 0, offset of first 1 bit = 2 -> first free block = 8*0 + 2 = 2
+
+======== Bit-vector sizes quoted in the book (14.5.1) ========
+1.3 GB disk, 512 B blocks: 2,726,298 bits = 332.8 KB; with clusters of 4 blocks = 83.2 KB
+1 TB disk, 4 KB blocks: 2^40/2^12 = 2^28 bits = 2^25 bytes = 32 MB; with clusters of 4 blocks = 8 MB
+
+======== External fragmentation illustration: 20-block disk, holes of 3, 2 and 3 free blocks (total 8 free) ========
+holes: [3, 2, 3] total free: 8 request: 6 blocks
+contiguous allocation can satisfy it: False (largest hole = 3 )
+linked / indexed allocation can satisfy it: True
+
+======== Combined scheme (UNIX inode) capacity, 4 KB blocks, 4-byte pointers (book 14.4.3) ========
+pointers per index block: 1024
+direct : 12 blocks = 48 KB
+single : 1024 blocks = 4 MB
+double : 1048576 blocks = 4 GB
+triple : 1073741824 blocks = 4 TB
+total blocks: 1074791436 -> max file size ~ 4.003910109400749 TB (about 4 TB; a 4-byte (32-bit) block number limits the disk itself to 2^32 blocks = 16 TB)
+Two-level index only (book example):  1048576 blocks x 4096 B = 4.0 GB

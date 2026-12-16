@@ -1,0 +1,47 @@
+=== 2023-Q10a-ii : maximum file size in UNIX (combined scheme) ===
+--- A  (primary: Bach / lecture deck, 10 direct + S + D + T): block = 1024 B, pointer = 4 B, direct = 10
+pointers per index block = 1024/4 = 256
+direct            : 10 x 1024 B = 10,240 B  (10.0000 KiB)
+single indirect   : 256 blocks -> 262,144 B  (256.0000 KiB)
+double indirect   : 256^2 = 65,536 blocks -> 67,108,864 B  (64.0000 MiB)
+triple indirect   : 256^3 = 16,777,216 blocks -> 17,179,869,184 B  (16.0000 GiB)
+total data blocks = 16,843,018
+MAX FILE SIZE     = 17,247,250,432 B  (16.0628 GiB)
+
+--- B  (variant: 4 KB blocks, 4-byte pointers, 10 direct): block = 4096 B, pointer = 4 B, direct = 10
+pointers per index block = 4096/4 = 1024
+direct            : 10 x 4096 B = 40,960 B  (40.0000 KiB)
+single indirect   : 1024 blocks -> 4,194,304 B  (4.0000 MiB)
+double indirect   : 1024^2 = 1,048,576 blocks -> 4,294,967,296 B  (4.0000 GiB)
+triple indirect   : 1024^3 = 1,073,741,824 blocks -> 4,398,046,511,104 B  (4.0000 TiB)
+total data blocks = 1,074,791,434
+MAX FILE SIZE     = 4,402,345,713,664 B  (4.0039 TiB)
+
+--- C  (book Sec. 14.4.3 / C.7.2 layout: 4 KB blocks, 12 direct): block = 4096 B, pointer = 4 B, direct = 12
+pointers per index block = 4096/4 = 1024
+direct            : 12 x 4096 B = 49,152 B  (48.0000 KiB)
+single indirect   : 1024 blocks -> 4,194,304 B  (4.0000 MiB)
+double indirect   : 1024^2 = 1,048,576 blocks -> 4,294,967,296 B  (4.0000 GiB)
+triple indirect   : 1024^3 = 1,073,741,824 blocks -> 4,398,046,511,104 B  (4.0000 TiB)
+total data blocks = 1,074,791,436
+MAX FILE SIZE     = 4,402,345,721,856 B  (4.0039 TiB)
+
+cross-check (block count x block size) passed for A, B, C
+
+--- Book check (Appendix C.7.2, 4.2BSD, no triple indirection needed)
+direct = 49,152  single = 4,194,304  double = 4,294,967,296
+direct+single+double = 4,299,210,752 B  (book prints 4,299,210,752)
+2^32 = 4,294,967,296  -> double indirection already exceeds 2^32: True
+2^32 - 1 = 4,294,967,295 B (signed 32-bit seek offset: 2^31 - 1 = 2,147,483,647 B)
+
+--- Effect of a 32-bit file-size field (standard UNIX knowledge)
+variant A: pointer-limited = 16.0628 GiB; 32-bit size field cap = 4.0000 GiB; usable maximum = 4.0000 GiB
+variant B: pointer-limited = 4.0039 TiB; 32-bit size field cap = 4.0000 GiB; usable maximum = 4.0000 GiB
+variant C: pointer-limited = 4.0039 TiB; 32-bit size field cap = 4.0000 GiB; usable maximum = 4.0000 GiB
+
+--- Access cost illustration (variant A: 1 KB blocks, 4-byte ptrs, 10 direct)
+logical blocks 0 .. 9: direct
+logical blocks 10 .. 265: single
+logical blocks 266 .. 65,801: double
+logical blocks 65,802 .. 16,843,017: triple
+disk reads to reach a data block (inode already in memory): direct 1, single 2, double 3, triple 4
