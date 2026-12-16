@@ -242,6 +242,39 @@ Q = [
 ("2025-Q8b", "Problems with microkernel", "5", "C2"),
 ("2025-Q9a", "Types of inodes in Unix and contents", "10", "U"),
 ("2025-Q9b", "Unix kernel block diagram and subsystems", "10", "U"),
+("2026-Q1a", "Monolithic kernel vs microkernel; one example each", "5", "C2"),
+("2026-Q1b", "Dual modes of OS operation; importance of the user interface", "5", "C1"),
+("2026-Q2a", "Safety algorithm and justified allocation; can mutual exclusion always be eliminated", "5", "C8"),
+("2026-Q2b", "Conditions for a solution to the critical section problem", "4", "C6"),
+("2026-Q2c", "Seek time; cylinder vs track", "4", "C11"),
+("2026-Q2d", "Segmentation combined with paging; why; virtual address components", "7", "C9"),
+("2026-Q2e", "Drawbacks of Shortest Job Next", "2", "C5"),
+("2026-Q2f", "Counting free-space management", "3", "C14"),
+("2026-Q3a", "Disk scheduling performance vs spread of requests; example", "4", "C11"),
+("2026-Q3b", "Priority inversion and how to handle it", "3", "C6"),
+("2026-Q3c", "Why Belady's anomaly can occur in FIFO", "3", "C10"),
+("2026-Q4a", "File allocation method vs disk scheduling performance; example", "4", "C14"),
+("2026-Q4b", "Deadlock vs starvation", "3", "C8"),
+("2026-Q4c", "Why Belady's anomaly does not occur in LRU", "3", "C10"),
+("2026-Q5a", "Semaphore: 20 P and 12 V, largest initial value that still blocks", "5", "C6"),
+("2026-Q5b", "Priority scheduling: WT, TAT, Gantt chart (6 processes)", "5", "C5"),
+("2026-Q5c", "Worst fit on six holes with four processes", "5", "C9"),
+("2026-Q5d", "Number of frames: 2^30 B memory, 4 KB pages, 32-bit PTE", "5", "C9"),
+("2026-Q5e", "Peterson's algorithm: predicate C", "5", "C6"),
+("2026-Q6a", "LRU with 4 frames on 1,2,3,4,1,2,5,1,2,3,4,5", "5", "C10"),
+("2026-Q6b", "SSTF time, 12 requests, head at 42 moving to 43", "5", "C11"),
+("2026-Q7a", "LRU with 3 frames on 1,2,3,4,1,2,5,1,2,3,4,5", "5", "C10"),
+("2026-Q7b", "FCFS time, 12 requests, head at 42 moving to 43", "5", "C11"),
+("2026-Q8a", "Access control list vs global table", "5", "C17"),
+("2026-Q8b", "Why capability lists are more secure", "5", "C17"),
+("2026-Q8c", "What information the access matrix stores and how", "5", "C17"),
+("2026-Q8d", "Can the private key be derived from the public key", "5", "C16"),
+("2026-Q8e", "Number of symmetric keys for N hosts", "5", "C16"),
+("2026-Q8f", "Principle of least privilege; domain", "5", "C17"),
+("2026-Q9a", "Context switch vs mode switch; what happens after fork", "5", "C3"),
+("2026-Q9b", "Open file table contents; disk inode contents in Unix", "5", "U"),
+("2026-Q9c", "Structure of the Unix file system and its contents", "5", "U"),
+("2026-Q9d", "task_struct in Linux and its contents", "5", "C3"),
 ]
 
 # Fill in as questions get solved: id -> ("W1", "answers/wave1.md")
@@ -267,8 +300,8 @@ order = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C1
 out = []
 done = len(STATUS)
 out.append("# OS Revision Progress\n")
-out.append("Paper: CSE/T/313A Operating Systems, 3rd yr 1st sem (Jadavpur). Source papers: 2019, 2021, 2022, 2023, 2024, 2025 (saved verbatim in `pyqs/`).\n")
-out.append(f"**Solved: {done} / {len(Q)} atomic questions.** Tick = reference answer written. Wave 1 = Ch 1, 2, 3, 5. Wave 2 = Ch 6, 7, 8. Wave 3 = Ch 9, 10. Wave 4 = Ch 4, 11, 14, 16, 17 and the Unix case study.\n")
+out.append("Paper: CSE/T/313A Operating Systems, 3rd yr 1st sem (Jadavpur). Source papers: 2019, 2021, 2022, 2023, 2024, 2025, 2026 (saved verbatim in `pyqs/`).\n")
+out.append(f"**Solved: {done} / {len(Q)} atomic questions.** Tick = reference answer written. Wave 1 = Ch 1, 2, 3, 5. Wave 2 = Ch 6, 7, 8. Wave 3 = Ch 9, 10. Wave 4 = Ch 4, 11, 14, 16, 17 and the Unix case study. The 2026 paper (33 parts) is answered separately in one file, answers/2026.md, and tagged here by chapter.\n")
 out.append("## Dashboard\n")
 out.append("| Chapter | Wave | Questions | Solved |")
 out.append("|---|---|---|---|")
@@ -276,7 +309,7 @@ for c in order:
     n = len(by_ch[c]); s = sum(1 for q in by_ch[c] if q[0] in STATUS)
     out.append(f"| {CH_NAME[c]} | {'W1' if c in WAVE1 else ('W2' if c in WAVE2 else ('W3' if c in WAVE3 else ('W4' if c in WAVE4 else '-')))} | {n} | {s} |")
 out.append(f"| **Total** | | **{len(Q)}** | **{done}** |\n")
-out.append("Per paper: " + ", ".join(f"{y}: {sum(1 for q in Q if q[0].startswith(y))}" for y in ["2019","2021","2022","2023","2024","2025"]) + "\n")
+out.append("Per paper: " + ", ".join(f"{y}: {sum(1 for q in Q if q[0].startswith(y))}" for y in ["2019","2021","2022","2023","2024","2025","2026"]) + "\n")
 out.append("Every ID gets its own complete answer, even when the same topic repeats across years (repeats are a strong signal of exam importance). IDs follow the paper's own part labels.\n")
 for c in order:
     out.append(f"## {CH_NAME[c]}" + ("  (WAVE 1)" if c in WAVE1 else ("  (WAVE 2)" if c in WAVE2 else ("  (WAVE 3)" if c in WAVE3 else ("  (WAVE 4)" if c in WAVE4 else "")))))

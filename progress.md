@@ -1,31 +1,31 @@
 # OS Revision Progress
 
-Paper: CSE/T/313A Operating Systems, 3rd yr 1st sem (Jadavpur). Source papers: 2019, 2021, 2022, 2023, 2024, 2025 (saved verbatim in `pyqs/`).
+Paper: CSE/T/313A Operating Systems, 3rd yr 1st sem (Jadavpur). Source papers: 2019, 2021, 2022, 2023, 2024, 2025, 2026 (saved verbatim in `pyqs/`).
 
-**Solved: 211 / 211 atomic questions.** Tick = reference answer written. Wave 1 = Ch 1, 2, 3, 5. Wave 2 = Ch 6, 7, 8. Wave 3 = Ch 9, 10. Wave 4 = Ch 4, 11, 14, 16, 17 and the Unix case study.
+**Solved: 244 / 244 atomic questions.** Tick = reference answer written. Wave 1 = Ch 1, 2, 3, 5. Wave 2 = Ch 6, 7, 8. Wave 3 = Ch 9, 10. Wave 4 = Ch 4, 11, 14, 16, 17 and the Unix case study. The 2026 paper (33 parts) is answered separately in one file, answers/2026.md, and tagged here by chapter.
 
 ## Dashboard
 
 | Chapter | Wave | Questions | Solved |
 |---|---|---|---|
-| Ch1 Introduction | W1 | 8 | 8 |
-| Ch2 OS Structures | W1 | 8 | 8 |
-| Ch3 Processes | W1 | 6 | 6 |
+| Ch1 Introduction | W1 | 9 | 9 |
+| Ch2 OS Structures | W1 | 9 | 9 |
+| Ch3 Processes | W1 | 8 | 8 |
 | Ch4 Threads | W4 | 6 | 6 |
-| Ch5 CPU Scheduling | W1 | 22 | 22 |
-| Ch6 Sync Tools | W2 | 16 | 16 |
+| Ch5 CPU Scheduling | W1 | 24 | 24 |
+| Ch6 Sync Tools | W2 | 20 | 20 |
 | Ch7 Sync Examples | W2 | 2 | 2 |
-| Ch8 Deadlocks | W2 | 14 | 14 |
-| Ch9 Main Memory | W3 | 31 | 31 |
-| Ch10 Virtual Memory | W3 | 24 | 24 |
-| Ch11 Mass Storage | W4 | 22 | 22 |
-| Ch14 File-System Implementation | W4 | 17 | 17 |
-| Ch16 Security | W4 | 10 | 10 |
-| Ch17 Protection | W4 | 16 | 16 |
-| Unix case study | W4 | 9 | 9 |
-| **Total** | | **211** | **211** |
+| Ch8 Deadlocks | W2 | 16 | 16 |
+| Ch9 Main Memory | W3 | 34 | 34 |
+| Ch10 Virtual Memory | W3 | 28 | 28 |
+| Ch11 Mass Storage | W4 | 26 | 26 |
+| Ch14 File-System Implementation | W4 | 19 | 19 |
+| Ch16 Security | W4 | 12 | 12 |
+| Ch17 Protection | W4 | 20 | 20 |
+| Unix case study | W4 | 11 | 11 |
+| **Total** | | **244** | **244** |
 
-Per paper: 2019: 39, 2021: 26, 2022: 37, 2023: 42, 2024: 37, 2025: 30
+Per paper: 2019: 39, 2021: 26, 2022: 37, 2023: 42, 2024: 37, 2025: 30, 2026: 33
 
 Every ID gets its own complete answer, even when the same topic repeats across years (repeats are a strong signal of exam importance). IDs follow the paper's own part labels.
 
@@ -40,6 +40,7 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2022-Q2 | MCQ: What is GUI | 1 | answers/wave1_ch1_introduction.md |
 | [x] | 2023-Q1A | OS as resource allocator; is user interface integral part of OS | 3+2 | answers/wave1_ch1_introduction.md |
 | [x] | 2024-Q1A-i | How to map the operating system onto a computer system | 5 | answers/wave1_ch1_introduction.md |
+| [x] | 2026-Q1b | Dual modes of OS operation; importance of the user interface | 5 | answers/2026.md |
 
 ## Ch2 OS Structures  (WAVE 1)
 | Done | ID | Question | Marks | Answer in |
@@ -52,6 +53,7 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q1A-ii | Microkernel vs monolithic kernel | 5 | answers/wave1_ch2_os_structures.md |
 | [x] | 2025-Q8a | Problems with monolithic kernel | 5 | answers/wave1_ch2_os_structures.md |
 | [x] | 2025-Q8b | Problems with microkernel | 5 | answers/wave1_ch2_os_structures.md |
+| [x] | 2026-Q1a | Monolithic kernel vs microkernel; one example each | 5 | answers/2026.md |
 
 ## Ch3 Processes  (WAVE 1)
 | Done | ID | Question | Marks | Answer in |
@@ -62,6 +64,8 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2022-Q37 | Context switch vs mode switch | 2 | answers/wave1_ch3_processes.md |
 | [x] | 2023-Q1B-ii | Which condition causes Run -> Ready transition | 1 | answers/wave1_ch3_processes.md |
 | [x] | 2024-Q2B | Contents of PCB | 2 | answers/wave1_ch3_processes.md |
+| [x] | 2026-Q9a | Context switch vs mode switch; what happens after fork | 5 | answers/2026.md |
+| [x] | 2026-Q9d | task_struct in Linux and its contents | 5 | answers/2026.md |
 
 ## Ch4 Threads  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -98,6 +102,8 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2025-Q2a | Challenges of SJF and of SRTN | 3*2 | answers/wave1_ch5_cpu_scheduling.md |
 | [x] | 2025-Q3a | Advantages/disadvantages of FCFS and of SRTN | 3*2 | answers/wave1_ch5_cpu_scheduling.md |
 | [x] | 2025-Q4a | FCFS and SRTN waiting/turnaround + Gantt (P0..P4 0/5,2/4,4/6,7/3,8/4) | 3*2 | answers/wave1_ch5_cpu_scheduling.md |
+| [x] | 2026-Q2e | Drawbacks of Shortest Job Next | 2 | answers/2026.md |
+| [x] | 2026-Q5b | Priority scheduling: WT, TAT, Gantt chart (6 processes) | 5 | answers/2026.md |
 
 ## Ch6 Sync Tools  (WAVE 2)
 | Done | ID | Question | Marks | Answer in |
@@ -118,6 +124,10 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q2A | Requirements for critical-section solution | 4 | answers/wave2_ch6_sync_tools.md |
 | [x] | 2025-Q5a | Lamport's bakery: CS conditions; are they met | 5 | answers/wave2_ch6_sync_tools.md |
 | [x] | 2025-Q6c | Wait/Signal without busy waiting; why binary semaphore init 1 | 5 | answers/wave2_ch6_sync_tools.md |
+| [x] | 2026-Q2b | Conditions for a solution to the critical section problem | 4 | answers/2026.md |
+| [x] | 2026-Q3b | Priority inversion and how to handle it | 3 | answers/2026.md |
+| [x] | 2026-Q5a | Semaphore: 20 P and 12 V, largest initial value that still blocks | 5 | answers/2026.md |
+| [x] | 2026-Q5e | Peterson's algorithm: predicate C | 5 | answers/2026.md |
 
 ## Ch7 Sync Examples  (WAVE 2)
 | Done | ID | Question | Marks | Answer in |
@@ -142,6 +152,8 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q6E | Banker's: can P3's request be granted | 8 | answers/wave2_ch8_deadlocks.md |
 | [x] | 2025-Q1a | Necessary conditions for deadlock; one prevention technique and its disadvantages | 4+4 | answers/wave2_ch8_deadlocks.md |
 | [x] | 2025-Q4b | Totals, further need, deadlocked?, safe sequence via Banker's | 2+1+1+5 | answers/wave2_ch8_deadlocks.md |
+| [x] | 2026-Q2a | Safety algorithm and justified allocation; can mutual exclusion always be eliminated | 5 | answers/2026.md |
+| [x] | 2026-Q4b | Deadlock vs starvation | 3 | answers/2026.md |
 
 ## Ch9 Main Memory  (WAVE 3)
 | Done | ID | Question | Marks | Answer in |
@@ -177,6 +189,9 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2025-Q3c | Segmentation combined with paging; information kept; virtual address | 5 | answers/wave3_ch9_main_memory.md |
 | [x] | 2025-Q5b | Buddy System memory allocator | 3 | answers/wave3_ch9_main_memory.md |
 | [x] | 2025-Q6a | TLB and how it is used | 3 | answers/wave3_ch9_main_memory.md |
+| [x] | 2026-Q2d | Segmentation combined with paging; why; virtual address components | 7 | answers/2026.md |
+| [x] | 2026-Q5c | Worst fit on six holes with four processes | 5 | answers/2026.md |
+| [x] | 2026-Q5d | Number of frames: 2^30 B memory, 4 KB pages, 32-bit PTE | 5 | answers/2026.md |
 
 ## Ch10 Virtual Memory  (WAVE 3)
 | Done | ID | Question | Marks | Answer in |
@@ -205,6 +220,10 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2025-Q4c | LRU page transfers, 4 frames, string A1 B2 C3 D4 ...; implementing LRU | 3+3 | answers/wave3_ch10_virtual_memory.md |
 | [x] | 2025-Q5c | Effective Access Time in demand paging | 2 | answers/wave3_ch10_virtual_memory.md |
 | [x] | 2025-Q6b | Valid/invalid bit and dirty bit: meaning and which table | 2 | answers/wave3_ch10_virtual_memory.md |
+| [x] | 2026-Q3c | Why Belady's anomaly can occur in FIFO | 3 | answers/2026.md |
+| [x] | 2026-Q4c | Why Belady's anomaly does not occur in LRU | 3 | answers/2026.md |
+| [x] | 2026-Q6a | LRU with 4 frames on 1,2,3,4,1,2,5,1,2,3,4,5 | 5 | answers/2026.md |
+| [x] | 2026-Q7a | LRU with 3 frames on 1,2,3,4,1,2,5,1,2,3,4,5 | 5 | answers/2026.md |
 
 ## Ch11 Mass Storage  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -231,6 +250,10 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q6F | FCFS and LOOK seek times (2 ms/cyl); compare | 5 | answers/wave4_ch11_mass_storage.md |
 | [x] | 2025-Q1b | Disk requests concentrated in the middle: which scheduling | 3 | answers/wave4_ch11_mass_storage.md |
 | [x] | 2025-Q4d | SSTF service time, 10 requests, arm at cyl 50, 1 ms/cyl | 4 | answers/wave4_ch11_mass_storage.md |
+| [x] | 2026-Q2c | Seek time; cylinder vs track | 4 | answers/2026.md |
+| [x] | 2026-Q3a | Disk scheduling performance vs spread of requests; example | 4 | answers/2026.md |
+| [x] | 2026-Q6b | SSTF time, 12 requests, head at 42 moving to 43 | 5 | answers/2026.md |
+| [x] | 2026-Q7b | FCFS time, 12 requests, head at 42 moving to 43 | 5 | answers/2026.md |
 
 ## Ch14 File-System Implementation  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -252,6 +275,8 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q4C | Blocks needed: linked vs indexed allocation | 2 | answers/wave4_ch14_file_system_implementation.md |
 | [x] | 2025-Q2c | Free-space techniques; explain one | 5 | answers/wave4_ch14_file_system_implementation.md |
 | [x] | 2025-Q3b | Two problems of contiguous allocation fixed by linked allocation | 2*2 | answers/wave4_ch14_file_system_implementation.md |
+| [x] | 2026-Q2f | Counting free-space management | 3 | answers/2026.md |
+| [x] | 2026-Q4a | File allocation method vs disk scheduling performance; example | 4 | answers/2026.md |
 
 ## Ch16 Security  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -266,6 +291,8 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q7C | Symmetric vs asymmetric key cryptosystem | 5 | answers/wave4_ch16_security.md |
 | [x] | 2025-Q7c | Public/asymmetric vs symmetric cryptography | 5 | answers/wave4_ch16_security.md |
 | [x] | 2025-Q7e | Limitation of symmetric key; can private key be derived from public | 5 | answers/wave4_ch16_security.md |
+| [x] | 2026-Q8d | Can the private key be derived from the public key | 5 | answers/2026.md |
+| [x] | 2026-Q8e | Number of symmetric keys for N hosts | 5 | answers/2026.md |
 
 ## Ch17 Protection  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -286,6 +313,10 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2025-Q7a | Access Matrix and its contents | 5 | answers/wave4_ch17_protection.md |
 | [x] | 2025-Q7b | Why capability lists are so called; contents | 5 | answers/wave4_ch17_protection.md |
 | [x] | 2025-Q7d | Contents of Access Control List | 5 | answers/wave4_ch17_protection.md |
+| [x] | 2026-Q8a | Access control list vs global table | 5 | answers/2026.md |
+| [x] | 2026-Q8b | Why capability lists are more secure | 5 | answers/2026.md |
+| [x] | 2026-Q8c | What information the access matrix stores and how | 5 | answers/2026.md |
+| [x] | 2026-Q8f | Principle of least privilege; domain | 5 | answers/2026.md |
 
 ## Unix case study  (WAVE 4)
 | Done | ID | Question | Marks | Answer in |
@@ -299,3 +330,5 @@ Every ID gets its own complete answer, even when the same topic repeats across y
 | [x] | 2024-Q1E | Unix file system organisation; inode and its contents | 10 | answers/wave4_unix_case_study.md |
 | [x] | 2025-Q9a | Types of inodes in Unix and contents | 10 | answers/wave4_unix_case_study.md |
 | [x] | 2025-Q9b | Unix kernel block diagram and subsystems | 10 | answers/wave4_unix_case_study.md |
+| [x] | 2026-Q9b | Open file table contents; disk inode contents in Unix | 5 | answers/2026.md |
+| [x] | 2026-Q9c | Structure of the Unix file system and its contents | 5 | answers/2026.md |

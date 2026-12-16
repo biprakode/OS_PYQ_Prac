@@ -1,6 +1,8 @@
 # PYQ Revision Playbook (subject-agnostic)
 
-A deterministic, resumable method for turning a pile of previous-year question papers (PYQs) into a complete set of exam-grade reference answers, chapter by chapter, with nothing missed. It was developed on an Operating Systems course (211 question parts, 6 papers, 3 waves) and is written so it can be re-used unchanged for Computer Networks, Computer Graphics, DBMS, Compilers, or any course that has (a) past papers, (b) a prescribed textbook, and (c) lecture slides.
+A deterministic, resumable method for turning a pile of previous-year question papers (PYQs) into a complete set of exam-grade reference answers, chapter by chapter, with nothing missed. It was developed on an Operating Systems course (244 question parts, 7 papers, four chapter waves plus one single-paper exam script) and is written so it can be re-used unchanged for Computer Networks, Computer Graphics, DBMS, Compilers, or any course that has (a) past papers, (b) a prescribed textbook, and (c) lecture slides.
+
+There are two modes (section 0b). Mode A builds a cited study bank from many old papers. Mode B turns one newly arrived paper into a single exam-voice answer file. Both share the same intake, tracker, numerics and figure rules.
 
 How to use this file: give it to Claude at the start of a new course and say "follow PYQ_REVISION_PLAYBOOK.md for {COURSE}". Fill the five variables in section 0, then run the phases in order. Everything is saved to disk at every step so a long session can be compacted or resumed without losing state.
 
@@ -20,6 +22,20 @@ Also record in `WORKFLOW.md` (section 3) the user's own standing rules, in their
 
 ---
 
+## 0b. Two modes
+
+| | Mode A: study bank (waves) | Mode B: new paper (exam script) |
+|---|---|---|
+| Input | Several old papers, solved chapter by chapter | One paper that just arrived |
+| Output | One answer file per chapter per wave | One file `answers/<year>.md`, paper order, no chapter split |
+| Voice | Reference answers that name book sections and slides | Exactly what the student would write in the exam, with no mention of book, chapter, section or slide |
+| Clusters | Decide which wave a question belongs to | Used only for the tracker and for planning; never visible in the answers |
+| Parallelism | Subagents per chapter when the user authorises it | Written in one voice by one writer, no fan-out |
+
+Mode B rules are in section 7b and the style rules in section 8.9.
+
+---
+
 ## 1. Principles (why the method looks the way it does)
 
 1. **Disk is the memory.** Chat context is lost on compaction. Every rule, list, status and result lives in a file. The first action of any resumed session is to read `WORKFLOW.md` and `progress.md`.
@@ -32,6 +48,8 @@ Also record in `WORKFLOW.md` (section 3) the user's own standing rules, in their
 8. **Pictures only when they teach.** Embed a slide figure only when the figure itself is the explanation. Never embed text slides.
 9. **Flag, do not silently fix.** Printed typos and inconsistent data are shown with the primary reading and the alternative reading.
 10. **Waves.** Work in waves of related chapters. After each wave: tracker updated, files pushed to the user's device, progress drawn in chat.
+11. **Exam voice wins for anything the student will revise from.** Fluent academic prose, no meta commentary, no references to where the material came from. Study aids (citations, slide pointers, flags) belong in separate notes, never inside an answer.
+12. **A new paper is the same as an old one.** It joins the same ID table and the same tracker, so totals always cover every paper seen so far.
 
 ---
 
@@ -51,7 +69,9 @@ Also record in `WORKFLOW.md` (section 3) the user's own standing rules, in their
   book.txt               the textbook as text (grep source)
   slides/                chapter decks used for figures
   images/                cropped figures, named <deck>_pNN.png
-  answers/               wave<N>_ch<X>_<name>.md   (the deliverables)
+  answers/               wave<N>_ch<X>_<name>.md (Mode A) and <year>.md (Mode B)   (the deliverables)
+  excalidraw/            .excalidraw sources (src/) and the render tool for hand-drawn diagrams
+  CHAPTER_MAP.md         book chapter, slide deck, PYQ tag, answer file; slides_index.md lists slide titles
   scripts/               build_progress.py, status.txt, verification code, table fillers
   *_output.txt           saved output of each verification script
 ```
@@ -125,6 +145,13 @@ for c in ORDER:
 print(len(Q), "questions,", len(STATUS), "solved")
 ```
 
+### 5b. Intake of one new paper (used by Mode B and by any later paper)
+
+1. Save the PDF as `pdfs/<year>.pdf`, render pages to `pages/<year>-<n>.png`, and run `pdftotext -layout`. Typed papers have a clean text layer. Open the page images anyway, because plain-text extraction silently loses superscripts (for example 2^30 read as 230) and subscripts.
+2. Write `pyqs/<year>.md` with a header that holds the choice structure of the paper (compulsory parts, OR pairs, any-n groups), an inventory table of every atomic ID with marks, chapter cluster and a short topic, and then the verbatim text. Add its checksum to `pyqs/MANIFEST.sha256`.
+3. Add every ID to `Q` in `scripts/build_progress.py` with its chapter tag, add the year to the per-paper line, rebuild, and check that the printed count equals the number of parts counted by eye.
+4. Note topics that no earlier paper asked. They are new to the bank and deserve extra care.
+
 ---
 
 ## 6. Phase 3: plan the waves
@@ -148,7 +175,25 @@ print(len(Q), "questions,", len(STATUS), "solved")
 9. **Check**: re-open each answer file; confirm every heading ID is in the tracker, every image link resolves, every code-derived number matches the saved output, every placeholder is filled.
 10. **Push** to the device (section 12) and verify the listing.
 11. **Draw progress** in chat: a compact SVG with per-chapter solved vs total, colour-coded by wave, and the overall percentage (section 13).
+11b. **Fan-out (only when the user explicitly authorises subagents).** Write one shared brief file (`WAVE<N>_BRIEF.md`) with the rules, deliverables, numericals-by-code, figure policy and self-check, then spawn one subagent per chapter, each with its IDs, book line range and slide deck. Subagents write only their own answer file, scripts and images and never touch `status.txt`, `progress.md`, `README.md` or `WORKFLOW.md`. The coordinator then checks the heading count, image links, banned phrases, and recomputes the headline numbers independently before ticking anything.
 12. **Close the wave**: update the wave log in `WORKFLOW.md`, `README.md`, and say in two or three sentences what came out and what is next. Flag anything inconsistent that was found in the papers.
+
+---
+
+## 7b. Mode B: the single-paper exam script
+
+Use this when the user hands over one new paper and asks for one big file.
+
+1. **Intake** as in section 5b. Cluster every ID by chapter for the tracker and for planning only.
+2. **Answer everything**, including both sides of OR pairs and every part of any-n groups, because the student does not know yet which ones to attempt. Mark the choice structure in the file header in one short line.
+3. **Order** of the file follows the paper: question 1 to the last, parts in printed order. Headings are the tracker IDs.
+4. **Numericals first** with `scripts/<year>_verify.py` and its saved output. Reuse the earlier simulators (scheduling, page replacement, disk scheduling, allocation, semaphores). If the question leaves a convention open (preemptive or not, scan direction, tie break), solve both ways in code, write the main reading as the answer with one sentence stating the assumption, and add the other result in one further sentence.
+5. **Theory** is checked privately against the book and slides so it is correct, but the answer never says so. Where the book is silent the answer is written from standard knowledge in the same voice.
+6. **Figures** appear where the exam answer would contain a drawing: a Gantt chart, a memory map, an address layout, a block diagram, an inode. Reuse a graphical crop from `images/` or draw with Excalidraw (section 11). Each figure appears once.
+7. **One writer.** The whole file is written in one pass by one writer so the voice is uniform.
+8. **Notes outside the answers.** Printed ambiguities, assumptions that mattered and things new to the bank go in a short `## Notes for revision` section at the very end of the file, after all answers.
+9. **Checks** with `scripts/check_exam_voice.py <file>`: heading count equals the number of IDs, images resolve, no banned phrases, punctuation density within limits, every code-derived number matches the saved output.
+10. **Tick, push, draw progress** as in section 7 steps 8 to 12.
 
 ---
 
@@ -195,6 +240,19 @@ State the printed problem, give the primary reading with a full answer, then the
 ### 8.8 Multiple-choice and short questions
 Give the answer, then one or two lines of justification (and the computed check if numerical).
 
+### 8.9 Exam-voice style (mandatory for Mode B, preferred for any new answer)
+
+Write what the student would write on the answer sheet.
+
+- **No sources inside the answer.** Never write "the book", "the text", "Silberschatz", "this chapter", a section sign, a figure number from a book, "the slide" or a "Draw/refer" line. The answer must read the same if the student had never seen the book.
+- **Fluent academic prose.** Full sentences, plain connectives such as because, therefore, whereas, hence. Define the term first and then explain how it works and why it matters. One idea per sentence.
+- **Light punctuation.** Avoid semicolons, dashes, stacked parentheses, slashes, arrows and long colon chains. Use commas only where a sentence needs them. Write numbers and symbols the way an answer sheet would.
+- **Lists only when the content is a list.** Use a nested bullet when a head item has sub-items, each sub-item a short phrase or a single sentence with no bold label scaffolding. Use a table for differences between two things, with short cells.
+- **Length follows marks.** About 2 to 3 sentences for 2 marks, a short paragraph plus 2 or 3 points for 3 to 4 marks, about 120 to 180 words plus a figure or table for 5 marks, a structured answer for 7 or more.
+- **Calculations** show the formula, the substitution and the result with its unit. The final value goes on its own line in bold. Trace tables and Gantt charts come from code.
+- **Assumptions** are one sentence inside the answer. Meta notes about the paper stay out of the answer.
+- **Examples** are small and concrete and come with a result a marker can check.
+
 ---
 
 ## 9. Numericals: always code
@@ -238,7 +296,7 @@ def crop(path_in, path_out, box=(0.03, 0.13, 0.97, 0.90), mask=(0.83, 0.84, 1.0,
 
 4. Name files `<deck>_pNN.png`. Build a QA montage of all crops and look at it: each must be the intended figure with nothing cut off.
 5. Decide placement per question from the "figure plan": which question carries which figure. Embed once, "Draw/refer" for repeats.
-6. For diagrams that no slide has (or the slide is a photo of handwriting), draw one in code or SVG and save it to `images/`.
+6. For diagrams that no slide has (or the slide is a photo of handwriting), draw one with Excalidraw. Build the scene in Python with `scripts/excalidraw_lib.py` (boxes, diamonds, ellipses and bound arrows), save it as `excalidraw/src/<name>.excalidraw`, then render with `python3 <tool dir>/render.py excalidraw/src/<name>.excalidraw --out DIR`. The renderer bundles `@excalidraw/excalidraw` with esbuild and exports through headless Chrome to SVG and PNG. Copy the PNG to `images/<name>.png`, look at it, and fix overlaps before embedding. The sandbox cannot fetch the hand-drawn font, so text renders in a plain sans font while shapes stay hand-drawn. Keep each diagram to about eight nodes. The tool folder is outside the workspace and is rebuilt from `excalidraw/README.md` if lost.
 
 ---
 
@@ -249,6 +307,7 @@ def crop(path_in, path_out, box=(0.03, 0.13, 0.97, 0.90), mask=(0.83, 0.84, 1.0,
 3. After each wave push: the new answer files, new images, slide decks, `progress.md`, `README.md`, `WORKFLOW.md`, changed scripts, saved outputs.
 4. Verify with a directory listing and check sizes.
 5. If the device is unreachable, keep the workspace copy, say so, and push when it is back.
+6. Overwriting a file that already exists on the device needs two steps: stage that file once with the stage tool to learn its modification time, then commit it with `expectedMtimeMs`. A new file needs neither. A call accepts at most 50 files, so split large pushes.
 
 ---
 
@@ -269,6 +328,7 @@ Draw one compact SVG in chat (not a file): an overall segmented bar (solved by w
 - [ ] Printed inconsistencies are flagged in the answer and in the closing message.
 - [ ] Files pushed and verified on the device; `WORKFLOW.md` wave log and `README.md` updated.
 - [ ] Progress SVG drawn.
+- [ ] Mode B only: no source mentions in any answer, punctuation scan clean, notes confined to the closing section, both sides of every OR pair answered.
 
 ---
 
@@ -297,16 +357,19 @@ Subject-specific traps to settle in `WORKFLOW.md` before the first wave: which e
 - Reasoning a calculation by hand is the likeliest source of wrong answers: always run code.
 - Over-deep topics the papers never ask (implementation pseudocode, classical problems with no PYQ) waste time: follow the papers.
 - Quote limits: paraphrase the book; short phrases only.
+- Plain-text extraction of a typed paper drops superscripts and subscripts: compare every number with the page image.
+- A semaphore, scheduling or disk question that does not state its convention hides two answers: solve both in code and say which one is the main reading.
+- Subagent output must be re-checked by the coordinator before ticking: heading counts, image links, independent recomputation of the headline numbers.
 - Long sessions lose context: `WORKFLOW.md`, `progress.md`, and the scripts are the memory; rebuild state from them.
 
 ---
 
-## 16b. Parallel waves with subagents and Excalidraw diagrams (added after the OS Wave 4)
-- When the user authorises it, the last big wave can be fanned out: write one shared brief file (WAVEn_BRIEF.md: rules, deliverables, numericals-by-code, figure policy, self-check) and spawn one subagent per chapter, each with only its IDs, book line range and slide deck. Subagents write ONLY their own answer file + scripts + images; the coordinator alone edits status.txt / progress / README. Coordinator checks: `### ` count == ID count, every image link resolves, no "already answered / see above", numerics recomputed independently, outputs moved into scripts/.
-- Repeated questions across IDs: have each subagent build its answer file with a builder script from canonical text blocks, so repeats are byte-identical.
-- Flowcharts / block diagrams: if no slide has a clean graphic, build an Excalidraw scene in Python (scripts/excalidraw_lib.py), render with headless Chrome via excalidraw/render.py (bundle @excalidraw/excalidraw with esbuild), view the PNG, embed it, keep the .excalidraw source in excalidraw/src/. The sandbox has no hand-drawn font (CDN blocked), so text renders in a plain sans font; shapes stay hand-drawn.
-- Ambiguous printed questions (SCAN to disk end vs LOOK, missing direction, MCQ options that omit the computed value): the answer gives a decisive primary reading, shows the alternative, and says which option matches which reading.
-
 ## 17. Kick-off prompt for a new course
 
+**Mode A (study bank).**
+
 > Follow `PYQ_REVISION_PLAYBOOK.md` for `{COURSE}`. Papers are attached ({PAPERS}); the book is `{BOOK}`; slide decks are in the project. Save the standing rules to `WORKFLOW.md` first. Then OCR the papers with parallel Haiku subagents, build the question table, and wait for me to choose Wave 1 chapters. Solve each chapter newest-paper-first with code for numericals, slide figures only when graphical, repeated questions answered in full every time, files saved to disk and my device folder, and a progress SVG after every wave.
+
+**Mode B (one new paper).**
+
+> Follow `PYQ_REVISION_PLAYBOOK.md` Mode B for the attached `{YEAR}` paper of `{COURSE}`. Find every question, add it to the tracker clustered by chapter, then write one file `answers/{YEAR}.md` in paper order with no chapter split. Answer every part including both sides of OR pairs. Write exactly what I would write in the exam in fluent academic prose with light punctuation and no mention of the book or slides. Code every numerical, draw figures only where an answer needs one, check the file, tick the tracker, push to my device and draw the progress chart.
