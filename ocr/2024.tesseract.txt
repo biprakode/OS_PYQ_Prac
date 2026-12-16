@@ -1,0 +1,191 @@
+OI hdl
+
+Ex/CSE/PC/B/T/3 13/2024
+
+B.E. Computer Science and Engineering Third Year First Semester Examination 2024
+
+Time: 3 hours : Full Marks: 100
+OPERATING SYSTEM
+
+1 Marks: 31
+Question no. 1 is COMPULSORY
+[A (CO1:5), B (CO2:5), C (CO3:5), D (CO4:5), E (COS: io)
+
+1.
+A) How will you map operating system to a computer system? How does microkernel
+differ from monolithic kernel?
+=<—5):Why is Vhy is busy waiting termed as busy? When does page fault occur?
+fhe following disk requests are received by the disk controller at the same time [Disk
+
+requests come in the form {sector number, cylinder number, platter number}]:
+
+[150, 98, 0}, (120, 37, 4), [160, 14, 1),,[202, 124, 3), [236,.65, 5], (138, 67, 2]
+
+Currently head is positioned at sector number 100 of cylinder 32. Using First Come
+.. First Served (FCFS), find out the no. of times the direction of the move changes.
+a ‘Construct the capability list using the following information: <Domain, Object, right-
+
+set> as given below: {D1,01, rea e}, {D1, D2, switch},
+
+{D2,01, write}, {D2, 02, write & execute}, (02, 04, eeecitel, .{D2, D1, switch},
+{D3,02, execute}, {D3, 03, write}, {D3, D2, switch}
+E) How is filesystem organized in Unix? What is inode (Unix) and what are its contents?
+
+=
+
+Group B [CO2: Total Marks: 30)
+
+Answer Qui n_No. 2 (Compulso
+Answer Question No. 3 OR Question No. 4. z
+2. [4+2+4+5=15]
+A) What are the requirements for the solution of critical-section problem?
+@. B) What are the contents of Process Control Block (PCB)?
+C) How does SCAN disk scheduling technique work? Compare SCAN with CSCAN.
+Ps) Which free _space management (disk) technique/s would be suitable for
+
+Contiguous file allocation technique? Justify your answer.
+
+[ Tum over
+(2 ]
+
+Ex/CSE/PC/B/T/313/2024
+(Page 2: Group B contd.)
+
+[(4+2)+2+2+2+(1+2)=15]
+
+3.
+ses as shown below with corresponding
+
+A) (i) Consider a system with four proces:
+arrival time and execution time:
+Process Arrival time Execution time
+
+Po ty) 6
+Py 2 4
+P2 5 7
+Ps 8 4
+
+Calculate waiting time and turnaround time of each process using Shortest Job
+First (SJF) scheduling policy. Show the scheduling decisions using Gantt chart. Mention
+any assumption/s that you take.
+
+(ii) What are the implementation difficulties with SJF scheduling?
+B) Why is thread referred to as lightweight process?
+
+Ve What is compaction?
+
+D) Why do you think you need monitors to solve some synchronization problems
+while some others can be solved with semaphores?
+
+E) What are the problems with Contiguous File allocation technique? How is this
+problem dealt with in Linked file allocation technique? :
+
+4, [(4+2)+3+2+(2+2)=15]
+
+A) (i) Consider a system with four processes as shown below with corresponding
+arrival time and execution time: °
+Process Arrival time Execution time
+
+Po 0 6
+Py 2 4
+P2 5 7
+P3 8 4
+
+Calculate waiting time and turnaround time of each process using First Come
+
+First Served (FCFS) scheduling policy. Show the scheduling decisiqns using Gantt chart.
+
+Mention any assumption/s that you take.
+
+(ii) What are the problems with FCFS scheduling?
+
+B) How can deadlock be prevented by not allowing the Hold and Wait condition?
+
+What are the problems with that situation?
+
+C) Will the number of blocks {in secondary memory) required be same for a file
+allocated through (i) linked file allocation technique, (ii) indexed allocation ‘technique?
+Justify your answer.
+[3 ]
+
+Ex/CSE/PC/B/T/313/2024
+(Page 3 Group B Q4 Contd.)
+
+D) How cansharing be achieved in Segmentation memory management scheme? How is
+the sharing different from Paging memory management?
+
+Group C [CO3: Total Marks: 30]
+nswer ion No. ion No. 6.
+5. . [(3+3+2)+(2+3)+4+8+5=30]
+A),For 3 page frames consider the following reference string:
+Pie»: panacepnees
+How many page faults does the Least Recently Used (LRU) page replacement algorithm
+produce? What will be the number of page faults if number of page frames is increased
+to 4? Comment on your findings. Justify properly.
+B) What are the causes of thrashing? How.can you relate locality of reference and
+warking set model? ll = 7
+y, ) How is inverted page table implemented? What is the advantage? What may be the
+disadvantage? —_ a
+D) Consider the current Allocation matrix for 4 protesses with 2 types of resources:
+P1: (1, 3); P2: (4, 1); P3:(1, 2) and P4: (2, 0)
+and the pending Request matrix: P1: (1, 2); P2: (3, 3); P3:(1, 7) and P4: (5, 1)
+with Availability Vector as: R1(1), R2(4)
+Find out whether the request of P2 can be granted and show the steps of the Banker's
+and other resource allocation algorithms that you use to arrive at your answer. :
+E) Disk requests come into the disk driver for cylinders (210, 151,6] ,[190, 223,4],
+[120,128,3], [150,109,5], [100,238,5], [120,142,1], [135,243,2] in that order. A seek
+takes 1.5 msec per cylinder move. What is the total seek time to execute all requests
+for the following disk scheduling policies: (i) Shortest Seek Time First and (il) C-SCAN
+(initially moving up from cylinder 0 towards cylinder 299). In all cases disk arm Is
+initially at cylinder 117. Assume the disk arm flies back to cylinder Oata rate of 0.5
+“msec per cylinder. Compare the seek times and comment.
+
+6. [(3+3+2)+3+343+8+5=30]
+
+A) Consider the following page reference string:
+12342156212376321236
+
+For First in First Out (FIFO) page replacement algorithms with 3 frames, what is the
+number of page faults? What will be the number of page faults if number of page
+frames is increased to 4? Comment on your findings. Justify properly.
+
+[ Turn over
+4s)
+
+Ex/CSE/PC/B/T/313/2024
+
+(Page 4: Group CQ6 contd.)
+
+B) What are the similarities and/or differences between Many to many multithreading
+model and Two-level multithreading model? i
+C) How Is kernel memory allocated using s/ab allocation technique?
+D) How is the logical address interpreted in Paged Segmentation scheme?
+£) Consider the current Allocation matrix for 4 processes with 2 types of resources:
+P41: (1, 3); P2: (4, 1); P3:(1, 2) and P4: (2, 0)
+and the pending Request matrix: P1: (1, 2); P2: (3, 3);
+with Availability Vector as: R1(1), R2(4)
+Find out whether the request of P3 can be granted and show the ste,
+and other resource allocation algorithms that you use to arrive at your answer.
+F) Disk requests come into the disk driver for cylinders [210, 151,6] ,{190, 223,4],
+[120,128,3], [150,109,5), (100,238,5], [120,142,1], [135,243,2] in that order. Aseek |
+takes 2 msec per cylinder move. What is the total seek time to execute all requests for
+the following disk scheduling policies: (1) First Come First Served (FCFS) and (li) LOOK
+{initially moving up from cylinder 0 towards cylinder 299). In all cases disk arm is
+initially at cylinder 117. Assume the disk arm flies back to cylinder 0 at a rate of 0.5
+msec per cylinder. Compare the seek times and comment.
+
+3; (1, 7) and P4: (5, 1)
+
+ps of the Banker's
+
+Group D [CO4: Total Marks: 10
+Answer Any 2(Two) Questions from the following
+
+th i S : [5X2=10]
+
+A) What is Access Matrix? What are the different implementations of Access Matrix?
+_ B) What do you mean by domain? What does Capability list specify?
+72) Differentiate between Symmetric Key Cryptosystem and Asymmetric Key
+
+Cryptosystem. é
+D) What is Access control? What Is Access Control list?

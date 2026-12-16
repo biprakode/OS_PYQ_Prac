@@ -1,0 +1,230 @@
+Ex/CSRPCIBITI313/2023
+
+BE. Computer Science and Engincering Third Year First Semester Examination 2023
+
+Time: 3 hours Fall Marks; 100
+OPERATING SYSTEM
+Group A [Total Marks: 25]
+[C01:(342=5), CO2(4+1=5), CO3:(14242=5), CO4:4, CO5:3, CO6:(142=3)]
+Question no, 1 is COMPULSORY
+L
+
+‘A) How do you visualise operating system as resource allocator? Do you consider user
+interface to be an integral part of an operating system? Why or why not?
+
+B) (i) Consider the methods used by processes P; and Pz for accessing their critical
+sections whenever needed, as given below. The Initlal values of shared Boolean
+varlables S: and S2 are randomly assigned.
+P41; while (Si == S2); Critical Section; S1=S2
+P2: while (Sa != Sa); Critical Section; S2 = 151
+Which of the following Is correct and’ why?
+a. Mutual exclusion but not progress
+b, Progress but not mutual exclusion
+c, Neither mutual exclusion nor progress
+d. Both mutual exclusion and progress
+lapwhich condition prompts the transition of a process from Run state to Ready state?
+
+C}{i) 1s virtual memory a larger secondary memory or an illusion of large main memory?
+(ii) On what parameters does page fault service time depend?
+(ili) What are the probable causes of thrashing?
+
+D) The following disk requests‘are received by the disk controller at the same time [Disk
+requests come in the form {sector number, cylinder number, platter number}]:
+[150, 98, 0}, [120, 37,4), [160, 14, 2], (202, 124, 3], (236, 65, 5}, [138, 67, 2]
+Currently head Is positioned at sector’ ‘number 100 of cylinder 32. Using First Come
+First Served (FCFS), find out the no. of times the direction of the move changes.
+aS b.6 7 d. none of the above
+
+E) Why is it not feasible to obtain a private key given the corresponding public key
+the product of the corresponding two prime numbers?
+
+F) Why does an In-core inode (Unix) have additional information than the corresponding
+disk inode? What Is Superblock (Unix)?
+
+y and
+
+|
+Ex/CSE/PC/B/T/313/2023
+
+Group B (C02: 25)
+Al estion Né mpulso!
+Answer Question No.3 OR Ovestion no. 4.
+
+[(6+2}45)=13)
+
+2.
+sponding
+
+A) (i) Consider a system with five processes as shown below with corre
+arrival time and execution time:
+Process Arrival time Execution tine .
+
+Po 0 7
+Py 2 4
+P2 5 5
+Ps 8 6 .
+
+Py 10 3
+Calculate walting time and turnaround time of each process using Shortest Remaining
+Time Next (SRTN) scheduling policy. Show the scheduling decisions using Gantt chart,
+Mention any assumption/s that you take.
+p What are the implementation difficulties of SRTN policy?
+
+St ‘Consider the following system state wail Instances of R1 and 3 instances of R2
+
+available at present) Is the following system deadlocked? Find a safe sequence.
+
+—eeEee
+
+Allocation matrix (resources already allocated to processes)
+Ri] R2_| R3
+
+PO I 0 1
+
+Pl 1 L 2
+
+P2 fi 0 3
+
+P3 2 tC) Ct
+
+Max (Maximum need of processes)
+Ri [R2 | R3
+
+PO 4 3 1
+
+Pl 2 1 4
+
+P2 1 3 3
+
+P3 i 4 }
+
+bhed
+((4+2+3+3)=12]
+
+3.
+a ‘How does Many to Many multithreading model work? What are Its advantages and
+
+disadvantages? .
+Acounting semaphore was Inittalized to 10. Then 6 P (walt) operations. and'4V
+(signal) operations were completed on this semaphore. The resulting value of the
+semaphore is ‘
+
+«of Whats race condition? Explain with a suitable example.
+
+‘d) How can you avoid deadlock by not allowing “No pre-emption”?
+Ex/CSE/PC/B/T/313/2023
+4 (44343424512)
+
+al What Is Implied if the value of counting semaphore Is N? Give an example of a
+
+: situation in which counting semaphore Is utilized. i
+b) The following two functions P1 and P2 that share a variable B with an initial value of 2
+execute concurrently.
+
+Pat){.
+
+C=B-];
+
+Be2*C
+
+}
+
+pa ){
+D=2*B;
+BeD-1;
+
+}
+The number of distinct values that B can possibly take after the execution
+
+Is. .
+c) What are the conditions for solution to critical-section problem?
+
+d) What Information is local to thread?
+
+Group C [CO3; 25]
+Answer Question No. 5 {Compulsory}
+
+Answer Question No.6 OR Question no, 7.
+
+5. 1{5+3}+(1+24+2)=13]
+
+A) A process refers to 5 pages, A1, B2, C3, D4, ES in the order : Al, B2, C3, D4, Ai, B2,
+£5, Al, B2, C3, D4, ES. If the page replacement algorithm Is FIFO, the number of page
+transfers with an empty internal store of 3 frames Is?
+
+What will be the number of page transfers If number of page frames is increased to 4?
+Comment on your findings. Justify properly.
+
+B) Suppose Vatid-invalid bit = “ji ina page table. What does it signify? What actions
+are taken? How will you find out Effective Access Time In such cases?
+
+6. [3+44(3+2)=12]
+
+a) Consider six memory partitions of
+
+sizes 200 KB, 400 KB, 600 KB, 500 KB, 300 KB and 250 KB, where KB refers to kilobyte.
+These partitions need to be allotted to four processes of
+
+sizes 357 KB, 210 KB, 468 KB and 491 KB in that order. If the best fit algorithm is used,
+which partitions are NOT allotted to any process? Can all the processes be
+accommodated?
+
+b) How can segmentation be combined with paging? What will be the components of
+the virtual address?
+¢) What is Translation Lookaside Buffer (TLB)? What is the Effective Access time for the
+situation with 97% hit ratio, TLB search time 15 ns and memory access time 100 ns?
+Ex/CSE/PC/B/T/313/2023
+
+7.
+
+a) Consider six memory partitions of
+sizes 200 KB, 400 KB, 600 KB, 500 KB, 300 KB and 250 KB, where KB refers to kilobyte,
+These partitions need to be allotted to four processes of
+
+slzes 357 KB, 210 KB, 468 KB and 491 KB In that order. If the first fit algorithm Is used,
+which partitions are NOT allotted to any process? Can all the processes be
+accommodated? Why or why not?
+
+b) Compare external fragmentation and internal fragmentation.
+
+¢) What is Translation Lookaside Buffer (TLB)? What is the Effective Access time for the
+situation with 90% hit ratio, TLB search time 18 ns and memory access time 115 ns?
+
+[443+(342)=12}
+
+Group D [CO4: 16]
+(Four) Question: following:
+
+8. [4x4=16]
+\#) What is rotational latency? How does rotational latency affect performance of disk
+
+request access?
+\b) What is seek time? Why or why not is it considered to affect performance of disk
+
+request access?
+
+Ippose requests to disk are concentrated at one end of the disk. Which disk -> WOK
+
+scheduling technique would be appropriate to be implemented? Justify your answer.
+\d) Suppose requests to a disk are scattered all over the disk. Which disk scheduling > car
+technique would be appropriate to be Implemented in such case? Justify your answer.
+) Which file allocation technique may cause external fragmentation? How?
+f) Which file allocation technique alleviates the problem of external fragmentation?
+How?
+g) Mention the techniques for keeping Information about free space on disk and
+briefly explain any one of them.
+
+[COS: 05]
+Answer any one question from the following:
+9.
+
+a) What does an Access Matrix contain? What are the disadvantages of Access List?
+b) What are the characteristics of Capability List?
+<6} Compare and contrast Symmetric Key and Asymmetric Key cryptosystern.
+
+Group F [CO6: 04)
+s one question from the following:
+10.
+a) What are the possible drawbacks of monolithic kernel? Give an Idea about the
+maximum size of a file in Unix.
+14) How does microkernel work? How is file system organised in Unix?
